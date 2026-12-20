@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#2563EB"/>
+      <stop offset="100%" stop-color="#4F46E5"/>
+    </linearGradient>
+  </defs>
+  <rect x="12" y="12" width="104" height="104" rx="24" fill="url(#bg)"/>
+  <!-- Open book -->
+  <path d="M30 44 C30 40, 34 38, 40 38 C50 38, 58 41, 64 47 C70 41, 78 38, 88 38 C94 38, 98 40, 98 44 L98 86 C98 89, 95 91, 90 91 C80 91, 71 93, 64 98 C57 93, 48 91, 38 91 C33 91, 30 89, 30 86 Z"
+        fill="none" stroke="#FFFFFF" stroke-width="5.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <line x1="64" y1="47" x2="64" y2="96" stroke="#FFFFFF" stroke-width="4.5" stroke-linecap="round"/>
+  <!-- Reading lines -->
+  <line x1="40" y1="56" x2="54" y2="56" stroke="#BFDBFE" stroke-width="3.5" stroke-linecap="round"/>
+  <line x1="40" y1="67" x2="54" y2="67" stroke="#BFDBFE" stroke-width="3.5" stroke-linecap="round"/>
+  <line x1="40" y1="78" x2="50" y2="78" stroke="#BFDBFE" stroke-width="3.5" stroke-linecap="round"/>
+  <!-- AI Sparkle -->
+  <path d="M84 53 L86.5 60.5 L94 63 L86.5 65.5 L84 73 L81.5 65.5 L74 63 L81.5 60.5 Z" fill="#FDE047"/>
+</svg>

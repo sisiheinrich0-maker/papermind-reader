@@ -1,0 +1,16 @@
+{
+  "mcpServers": {
+    "papermind-reader": {
+      "command": "python",
+      "args": [
+        "/ABSOLUTE/PATH/TO/papermind-reader/server/main.py",
+        "--web-port",
+        "18420",
+        "--auto-open-browser"
+      ],
+      "env": {
+        "AI_READER_DATA_DIR": "/ABSOLUTE/PATH/TO/DATA_DIR"
+      }
+    }
+  }
+}

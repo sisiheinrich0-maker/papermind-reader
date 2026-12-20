@@ -1,0 +1,25 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+
+# Node
+web/node_modules/
+npm-debug.log*
+
+# Local runtime data & user databases
+*.db
+*.db-wal
+*.db-shm
+notes/
+books/
+uploads/
+
+# OS & Editors
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
