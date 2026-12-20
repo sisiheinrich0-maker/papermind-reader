@@ -23,7 +23,7 @@ Reading long PDFs, English books, or WeChat/web essays with AI usually means cop
 **PaperMind** unifies an eye-care book reader with a universal **Model Context Protocol (MCP)** backend + **Standalone Local Web UI**:
 
 - **Works inside Antigravity / MCP Apps hosts** as a native side-pane reader with direct AI chat integration.
-- **Works with Claude Desktop, Claude Code, Cursor, Windsurf, Kimi, Cherry Studio, WorkBot, or ANY browser** via the built-in `--web-port` HTTP Bridge sharing the exact same SQLite library and Obsidian vault.
+- **Works with Claude Desktop, Claude Code, Cursor, Windsurf, Kimi, Cherry Studio, WorkBuddy, or ANY browser** via the built-in `--web-port` HTTP Bridge sharing the exact same SQLite library and Obsidian vault.
 
 ---
 
@@ -79,12 +79,30 @@ flowchart LR
     AGY <--> MCP["PaperMind MCP Server (server/main.py)"]
     BR <--> MCP
     CL["Claude Desktop / Claude Code"] <--> MCP
-    CU["Cursor / Windsurf / Kimi / WorkBot"] <--> MCP
+    CU["Cursor / Windsurf / Kimi / WorkBuddy"] <--> MCP
     MCP <--> DB[("SQLite FTS5 + Books")]
     MCP --> OBS["Obsidian Vault (.md)"]
 ```
 
 ### Quick Start
+
+#### 0. One-Prompt Auto-Install via Any AI Agent (Recommended)
+
+On another computer, simply paste this prompt into your AI Agent (**Antigravity, Claude Code, Cursor, Windsurf, WorkBuddy**, etc.):
+
+```text
+Please install and configure PaperMind AI Reader from GitHub:
+https://github.com/sisiheinrich0-maker/papermind-reader
+
+Please automate these steps:
+1. Clone the repository to a clean local directory (e.g., ~/papermind-reader).
+2. Install Python dependencies from requirements.txt (dist/app.html is pre-built, so Node.js is not required).
+3. Configure server/main.py as an MCP Server for your host environment (for Antigravity, install as a plugin under ~/.gemini/config/plugins/papermind-reader/ including themes/ and skills/; for Claude / Cursor / WorkBuddy, pass --web-port 18420 --auto-open-browser and register skills/papermind-reader/SKILL.md).
+4. If MCP is unavailable in this host, start the standalone web server: python server/web_server.py --port 18420 --open.
+5. Verify it launches cleanly and tell me how to open the bookshelf.
+```
+
+#### Manual Install
 
 ```bash
 git clone https://github.com/sisiheinrich0-maker/papermind-reader.git
@@ -94,15 +112,15 @@ pip install -r requirements.txt
 
 > `dist/app.html` is pre-bundled so you do **not** need Node.js unless you modify the React UI in `web/`.
 
-#### Option 1: Standalone Web Reader + Any AI Agent (Kimi / ChatGPT / WorkBot / Browser)
+#### Option 1: Standalone Web Reader + Any AI Agent (Kimi / ChatGPT / WorkBuddy / Browser)
 
 ```bash
 python server/web_server.py --port 18420 --open
 ```
 
-Open `http://127.0.0.1:18420`. Clicking **Ask AI / Quote / Mind Map / Feynman Quiz** automatically copies a rich contextual prompt (including `book_id` & page range) ready to paste into Kimi, Claude, ChatGPT, or WorkBot.
+Open `http://127.0.0.1:18420`. Clicking **Ask AI / Quote / Mind Map / Feynman Quiz** automatically copies a rich contextual prompt (including `book_id` & page range) ready to paste into Kimi, Claude, ChatGPT, or WorkBuddy.
 
-#### Option 2: Claude Desktop / Claude Code / Cursor / Windsurf / Cherry Studio / WorkBot (MCP + Web UI)
+#### Option 2: Claude Desktop / Claude Code / Cursor / Windsurf / Cherry Studio / WorkBuddy (MCP + Web UI)
 
 Add the following to your MCP config (see templates in [`configs/`](configs/)):
 

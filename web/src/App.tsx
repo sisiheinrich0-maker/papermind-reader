@@ -1389,7 +1389,7 @@ export default function App() {
         const copied = await copyFallback(prompt);
         showToast(
           copied
-            ? '已复制带上下文的 AI 提问，直接 Ctrl+V 粘贴到 Claude / Kimi / WorkBot / Cursor 即可！'
+            ? '已复制带上下文的 AI 提问，直接 Ctrl+V 粘贴到 Claude / Kimi / WorkBuddy / Cursor 即可！'
             : '复制失败，请检查浏览器剪贴板权限',
         );
         return;
@@ -1437,7 +1437,7 @@ export default function App() {
         const copied = await copyFallback(ctxText);
         showToast(
           copied
-            ? '已复制阅读上下文，直接粘贴到 Claude / Kimi / WorkBot / Cursor 对话框即可！'
+            ? '已复制阅读上下文，直接粘贴到 Claude / Kimi / WorkBuddy / Cursor 对话框即可！'
             : '复制失败，请检查浏览器剪贴板权限',
         );
         return;
@@ -3908,7 +3908,7 @@ export default function App() {
                     <div className="setting-hint" style={{ paddingTop: 4 }}>
                       AI 对话联动状态：
                       {transportMode === 'http'
-                        ? '🌐 通用独立伴读模式（点击「问 AI / 引用」自动复制上下文，可与 Claude / Kimi / WorkBot / Cursor 协同，且共享同一 MCP 书库）'
+                        ? '🌐 通用独立伴读模式（点击「问 AI / 引用」自动复制上下文，可与 Claude / Kimi / WorkBuddy / Cursor 协同，且共享同一 MCP 书库）'
                         : canMessage || canUpdateContext
                           ? '✅ 已直连宿主 AI 对话框（支持划词问 AI 与引用上下文）'
                           : '⚠️ 当前处于独立视图，请在对话界面右侧栏打开以启用一键直连'}

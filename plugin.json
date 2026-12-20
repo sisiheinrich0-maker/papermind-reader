@@ -2,7 +2,7 @@
   "name": "papermind-reader",
   "displayName": "PaperMind AI 阅读器",
   "version": "1.3.0",
-  "description": "Universal eye-care AI companion reader for PDF, EPUB, TXT, Markdown, WeChat/web articles, and pasted clips — works with Antigravity, Claude, Cursor, Kimi, WorkBot & standalone browsers, with Obsidian sync.",
+  "description": "Universal eye-care AI companion reader for PDF, EPUB, TXT, Markdown, WeChat/web articles, and pasted clips — works with Antigravity, Claude, Cursor, Kimi, WorkBuddy & standalone browsers, with Obsidian sync.",
   "logo": "assets/logo.svg",
   "suggestedPrompts": [
     "打开 PaperMind AI 阅读器，查看我的书架与文章库",

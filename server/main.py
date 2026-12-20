@@ -58,7 +58,7 @@ def _parse_args() -> argparse.Namespace:
         "--web-port",
         type=int,
         default=int(os.environ.get("PAPERMIND_WEB_PORT", "0") or "0"),
-        help="Optional local HTTP port to also serve Standalone Web UI for non-MCP-App clients (e.g. Claude/Cursor/Kimi/WorkBot)",
+        help="Optional local HTTP port to also serve Standalone Web UI for non-MCP-App clients (e.g. Claude/Cursor/Kimi/WorkBuddy)",
     )
     parser.add_argument(
         "--auto-open-browser",

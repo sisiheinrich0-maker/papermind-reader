@@ -1,7 +1,7 @@
 """Standalone HTTP Web UI & Tool Bridge for PaperMind AI Reader.
 
 Allows PaperMind to run in ANY desktop browser alongside ANY AI Agent
-(Claude Desktop, Claude Code, Cursor, Windsurf, Kimi, Cherry Studio, WorkBot, etc.)
+(Claude Desktop, Claude Code, Cursor, Windsurf, Kimi, Cherry Studio, WorkBuddy, etc.)
 while sharing the exact same SQLite library, highlights, vocabulary, and Obsidian sync.
 """
 

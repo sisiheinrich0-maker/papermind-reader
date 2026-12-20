@@ -5,7 +5,7 @@ description: Universal AI companion reader for PDF/EPUB/TXT/Markdown books, WeCh
 
 # PaperMind AI Reader Skill
 
-Works across **Antigravity, Claude Desktop, Claude Code, Cursor, Windsurf, Cherry Studio, Kimi, WorkBot**, and any MCP-compatible AI agent.
+Works across **Antigravity, Claude Desktop, Claude Code, Cursor, Windsurf, Cherry Studio, Kimi, WorkBuddy**, and any MCP-compatible AI agent.
 
 ## Core Workflows
 

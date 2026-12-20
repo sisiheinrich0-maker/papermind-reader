@@ -4,7 +4,7 @@
 
 # PaperMind · 通用护眼 AI 阅读器
 
-**把 PDF、EPUB、微信公众号、网页长文与粘贴片段，放进同一座护眼纸张书房——兼容 Antigravity、Claude、Cursor、Kimi、WorkBot 与任意浏览器，边读边问 AI，自动沉淀到 Obsidian。**
+**把 PDF、EPUB、微信公众号、网页长文与粘贴片段，放进同一座护眼纸张书房——兼容 Antigravity、Claude、Cursor、Kimi、WorkBuddy 与任意浏览器，边读边问 AI，自动沉淀到 Obsidian。**
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-amber.svg)](LICENSE)
 [![MCP Universal](https://img.shields.io/badge/Protocol-MCP%20%2B%20MCP%20Apps%20%2B%20HTTP%20Bridge-blue.svg)](#多-ai-agent-通用接入架构)
@@ -21,11 +21,11 @@
 用 AI 伴读电子书、英文原版书或公众号长文时，往往有三大痛点：
 1. **来回复制粘贴割裂感强**：选段跨页划不到、发给 AI 没有上下文、读完笔记散落一地；
 2. **屏幕刺眼伤眼**：长时间看纯白界面眼睛干涩，英文原版书逐句查词太打断心流；
-3. **工具绑定单一平台**：换一个 AI 客户端（Claude / Cursor / Kimi / WorkBot / Antigravity）就用不了。
+3. **工具绑定单一平台**：换一个 AI 客户端（Claude / Cursor / Kimi / WorkBuddy / Antigravity）就用不了。
 
 **PaperMind** 采用 **「标准 MCP Server + 内嵌 MCP Apps + 本地独立 HTTP Web UI」双模通信架构**：
 - 在 **Antigravity** 中作为原生右侧栏插件运行（附带 4 套全局护眼纸张主题，左右界面浑然一体）；
-- 在 **Claude Desktop / Claude Code / Cursor / Windsurf / Kimi / Cherry Studio / WorkBot** 中，通过同一套 MCP 服务 + 本地浏览器页面（`http://127.0.0.1:18420`）共享同一书库、高亮、生词本与 Obsidian 同步！
+- 在 **Claude Desktop / Claude Code / Cursor / Windsurf / Kimi / Cherry Studio / WorkBuddy** 中，通过同一套 MCP 服务 + 本地浏览器页面（`http://127.0.0.1:18420`）共享同一书库、高亮、生词本与 Obsidian 同步！
 
 ---
 
@@ -84,7 +84,7 @@ flowchart LR
     AGY <--> MCP["PaperMind MCP Server (server/main.py)"]
     BR <--> MCP
     CL["Claude Desktop / Claude Code"] <--> MCP
-    CU["Cursor / Windsurf / Cherry Studio / WorkBot / Kimi"] <--> MCP
+    CU["Cursor / Windsurf / Cherry Studio / WorkBuddy / Kimi"] <--> MCP
     MCP <--> DB[("SQLite FTS5 + 书库")]
     MCP --> OBS["Obsidian 笔记库 (.md)"]
 ```
@@ -94,13 +94,29 @@ flowchart LR
 | **Antigravity** | 原生插件（MCP Apps + 全局护眼主题） | 右侧栏内嵌阅读、划词一键直发对话、挂载上下文、4 套全局护眼主题 |
 | **Claude Desktop / Claude Code** | MCP (`--web-port 18420 --auto-open-browser`) | AI 直接导入/检索/读章节/写 Obsidian + 浏览器实时同步阅读 UI |
 | **Cursor / Windsurf** | MCP (`configs/cursor_and_generic_mcp.json`) | AI 读论文/技术文档 + 浏览器护眼精读 + 一键复制带 `book_id` 提问 |
-| **Kimi / Cherry Studio / WorkBot / ChatWise** | MCP 或 独立 Web 模式 (`web_server.py`) | 浏览器护眼阅读、划词翻译/双语、一键复制带上下文提示词粘贴互动 |
+| **Kimi / Cherry Studio / WorkBuddy / ChatWise** | MCP 或 独立 Web 模式 (`web_server.py`) | 浏览器护眼阅读、划词翻译/双语、一键复制带上下文提示词粘贴互动 |
 
 ---
 
 ## 快速上手
 
-### 1. 安装依赖
+### 0. 零基础推荐：直接发一段话让你的 AI Agent 自动安装 ✨
+
+在**另一台电脑**上，只要你装着能操作本机的 AI Agent（如 **Antigravity、Claude Code、Cursor、Windsurf、WorkBuddy** 等），直接把下面这段话原样复制发给它即可：
+
+```text
+请帮我安装并配置 GitHub 上的通用护眼 AI 阅读器 PaperMind：
+仓库地址：https://github.com/sisiheinrich0-maker/papermind-reader
+
+请自动完成以下步骤：
+1. 把仓库克隆到我本机合适目录（例如 ~/papermind-reader）；
+2. 用 Python 3.10+ 创建虚拟环境（或使用现有环境）安装 requirements.txt 里的依赖（仓库已预构建 dist/app.html，无需重新编译前端）；
+3. 根据你当前所处的 AI 客户端环境，自动把 server/main.py 注册为 MCP Server（如果是 Antigravity，直接按 plugin.json 装到 ~/.gemini/config/plugins/papermind-reader/ 并保留 themes/ 护眼主题与 skills/；如果是 Claude / Cursor / WorkBuddy 等客户端，加上参数 --web-port 18420 --auto-open-browser，并把 skills/papermind-reader/SKILL.md 装入技能目录）；
+4. 如果你当前不支持配置 MCP，直接帮我启动独立网页版：python server/web_server.py --port 18420 --open；
+5. 完成后告诉我怎么打开，并帮我打开阅读器书架验证可用。
+```
+
+### 1. 手动安装依赖
 
 ```bash
 git clone https://github.com/sisiheinrich0-maker/papermind-reader.git
@@ -110,7 +126,7 @@ pip install -r requirements.txt
 
 > 仓库已预构建 `dist/app.html`，普通用户**无需安装 Node.js** 即可直接运行。
 
-### 2. 模式 A：独立网页伴读（适配 Kimi / ChatGPT / WorkBot / 任意 AI）
+### 2. 模式 A：独立网页伴读（适配 Kimi / ChatGPT / WorkBuddy / 任意 AI）
 
 ```bash
 python server/web_server.py --port 18420 --open
@@ -118,7 +134,7 @@ python server/web_server.py --port 18420 --open
 
 浏览器自动打开 `http://127.0.0.1:18420`。在阅读器里点击 **问 AI / 引用 / 思维导图 / 费曼拷问** 时，会自动把包含书名、页码和上下文的完整提示词复制到剪贴板，直接粘贴给任何 AI 对话即可！
 
-### 3. 模式 B：接入 Claude Desktop / Claude Code / Cursor / WorkBot（MCP + 浏览器双联动）
+### 3. 模式 B：接入 Claude Desktop / Claude Code / Cursor / WorkBuddy（MCP + 浏览器双联动）
 
 将以下配置添加到对应客户端的 MCP 配置文件中（更多模板见 [`configs/`](configs/)）：
 
@@ -138,7 +154,7 @@ python server/web_server.py --port 18420 --open
 }
 ```
 
-配置完成后，你可以直接对 Claude / Cursor / WorkBot 说：
+配置完成后，你可以直接对 Claude / Cursor / WorkBuddy 说：
 - *「把这篇公众号文章导入 PaperMind 阅读器并打开：https://mp.weixin.qq.com/s/...」*
 - *「读取当前书的第 3 章，帮我用费曼学习法出 3 道题并把笔记同步到 Obsidian」*
 
